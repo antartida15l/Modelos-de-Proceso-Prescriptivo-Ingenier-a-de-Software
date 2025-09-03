@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelos de Proceso Prescriptivo en Ingeniería de Software</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.4;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.03) 10px,
+                rgba(255,255,255,0.03) 20px
+            );
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            z-index: 2;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            z-index: 2;
+            position: relative;
+        }
+
+        .intro {
+            padding: 40px 30px;
+            background: linear-gradient(135deg, #f8f9ff, #e8f0ff);
+            border-bottom: 3px solid #3498db;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            color: #34495e;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            padding: 40px 30px;
+        }
+
+        .model-card {
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .model-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .model-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .cascada {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            --accent-color: #e74c3c;
+        }
+
+        .incremental {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            --accent-color: #2ecc71;
+        }
+
+        .evolutivo {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            --accent-color: #f39c12;
+        }
+
+        .concurrente {
+            background: linear-gradient(135deg, #d299c2, #fef9d7);
+            --accent-color: #9b59b6;
+        }
+
+        .model-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .model-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .model-description {
+            color: #34495e;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .caracteristicas {
+            margin-bottom: 20px;
+        }
+
+        .caracteristicas h4 {
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .caracteristicas h4::before {
+            content: '✦';
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+        .caracteristicas ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .caracteristicas li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #34495e;
+            font-size: 0.95rem;
+        }
+
+        .caracteristicas li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-size: 0.8rem;
+        }
+
+        .problemas {
+            background: rgba(231, 76, 60, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #e74c3c;
+            margin-top: 15px;
+        }
+
+        .problemas h4 {
+            color: #c0392b;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .problemas ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .problemas li {
+            color: #34495e;
+            font-size: 0.9rem;
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .problemas li::before {
+            content: '⚠';
+            position: absolute;
+            left: 0;
+            color: #e74c3c;
+        }
+
+        .conclusion {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ecf0f1;
+        }
+
+        .conclusion p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .models-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px 15px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .model-card {
+                padding: 20px;
+            }
+
+            .model-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Modelos de Proceso Prescriptivo</h1>
+            <p>Ingeniería de Software</p>
+        </header>
+
+        <section class="intro">
+            <div class="intro-text">
+                Los modelos de proceso prescriptivo fueron propuestos para <strong>poner orden en el caos del desarrollo de software</strong>. 
+                Prescriben un conjunto de elementos del proceso: actividades estructurales, acciones de ingeniería de software, 
+                tareas, productos del trabajo y mecanismos de control.
+            </div>
+            
+            <div class="highlight-box">
+                <strong>Característica clave:</strong> Cada modelo prescribe un flujo del proceso (flujo de trabajo), 
+                es decir, la manera en que los elementos del proceso se relacionan entre sí.
+            </div>
+        </section>
+
+        <section class="models-grid">
+            <div class="model-card cascada">
+                <div class="model-title">
+                    <div class="model-icon">1</div>
+                    Modelo de la Cascada
+                </div>
+                <div class="model-description">
+                    Enfoque <strong>sistemático y secuencial</strong> para el desarrollo del software. También conocido como "ciclo de vida clásico".
+                    Sugiere un flujo que va desde la especificación de requerimientos hasta el despliegue.
+                </div>
+                
+                <div class="caracteristicas">
+                    <h4>Características</h4>
+                    <ul>
+                        <li>Flujo lineal: Comunicación → Planeación → Modelado → Construcción → Despliegue</li>
+                        <li>Variante: Modelo en V (relaciona acciones de calidad con desarrollo)</li>
+                        <li>Apropiado cuando los requerimientos están bien definidos y son estables</li>
+                        <li>Es el paradigma más antiguo de la ingeniería de software</li>
+                    </ul>
+                </div>
+
+                <div class="problemas">
+                    <h4>Problemas Principales</h4>
+                    <ul>
+                        <li>Los proyectos reales rara vez siguen un flujo secuencial</li>
+                        <li>Difícil para el cliente enunciar todos los requerimientos inicialmente</li>
+                        <li>El cliente debe esperar hasta que el proyecto esté muy avanzado</li>
+                        <li>Genera "estados de bloqueo" donde el equipo debe esperar</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="model-card incremental">
+                <div class="model-title">
+                    <div class="model-icon">2</div>
+                    Modelo Incremental
+                </div>
+                <div class="model-description">
+                    Combina elementos de flujos <strong>lineales y paralelos</strong>. Aplica secuencias lineales en forma escalonada, 
+                    produciendo incrementos de software susceptibles de entregarse.
+                </div>
+                
+                <div class="caracteristicas">
+                    <h4>Características</h4>
+                    <ul>
+                        <li>Cada incremento entrega un producto que ya opera</li>
+                        <li>El primer incremento es el "producto fundamental"</li>
+                        <li>Los incrementos posteriores agregan más funcionalidad</li>
+                        <li>Útil cuando no se dispone de personal completo inicialmente</li>
+                        <li>Permite administrar riesgos técnicos</li>
+                    </ul>
+                </div>
+
+                <div style="background: rgba(46, 204, 113, 0.1); padding: 15px; border-radius: 10px; border-left: 4px solid #2ecc71; margin-top: 15px;">
+                    <h4 style="color: #27ae60; margin-bottom: 10px;">Ventajas</h4>
+                    <p style="color: #34495e; font-size: 0.9rem;">
+                        Permite entregar funcionalidad rápidamente y recibir retroalimentación temprana del cliente.
+                        Ideal para proyectos con fechas de entrega apretadas.
+                    </p>
+                </div>
+            </div>
+
+            <div class="model-card evolutivo">
+                <div class="model-title">
+                    <div class="model-icon">3</div>
+                    Modelos Evolutivos
+                </div>
+                <div class="model-description">
+                    Modelos <strong>iterativos</strong> que permiten desarrollar versiones cada vez más completas del software. 
+                    Incluyen el paradigma de hacer prototipos y el modelo espiral.
+                </div>
+                
+                <div class="caracteristicas">
+                    <h4>Hacer Prototipos</h4>
+                    <ul>
+                        <li>Ayuda cuando los requerimientos no están claros</li>
+                        <li>Flujo: Comunicación → Plan rápido → Modelado → Construcción → Despliegue</li>
+                        <li>El prototipo sirve para identificar requerimientos</li>
+                        <li>Puede ser desechable o evolutivo</li>
+                    </ul>
+                </div>
+
+                <div class="caracteristicas">
+                    <h4>Modelo Espiral</h4>
+                    <ul>
+                        <li><strong>Impulsado por el riesgo</strong></li>
+                        <li>Combina prototipos con aspectos controlados de cascada</li>
+                        <li>Desarrollo en series de entregas evolutivas</li>
+                        <li>Cada vuelta de la espiral reduce el riesgo</li>
+                        <li>Se adapta a todo el ciclo de vida del software</li>
+                    </ul>
+                </div>
+
+                <div class="problemas">
+                    <h4>Limitaciones</h4>
+                    <ul>
+                        <li>Difícil convencer a clientes de que el enfoque es controlable</li>
+                        <li>Requiere mucha experiencia en evaluación de riesgos</li>
+                        <li>Problemas con planeación debido a ciclos inciertos</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="model-card concurrente">
+                <div class="model-title">
+                    <div class="model-icon">4</div>
+                    Modelo Concurrente
+                </div>
+                <div class="model-description">
+                    También llamado <strong>ingeniería concurrente</strong>. Permite representar elementos iterativos y 
+                    concurrentes de cualquier modelo de proceso. Las actividades existen simultáneamente pero en diferentes estados.
+                </div>
+                
+                <div class="caracteristicas">
+                    <h4>Características</h4>
+                    <ul>
+                        <li>Las actividades pueden estar en diferentes estados simultáneamente</li>
+                        <li>Estados: Inactivo, En desarrollo, En espera, En revisión, Terminado</li>
+                        <li>Los eventos desencadenan transiciones entre estados</li>
+                        <li>Define una red de proceso en lugar de secuencia</li>
+                        <li>Proporciona panorama del estado actual del proyecto</li>
+                    </ul>
+                </div>
+
+                <div style="background: rgba(155, 89, 182, 0.1); padding: 15px; border-radius: 10px; border-left: 4px solid #9b59b6; margin-top: 15px;">
+                    <h4 style="color: #8e44ad; margin-bottom: 10px;">Aplicación</h4>
+                    <p style="color: #34495e; font-size: 0.9rem;">
+                        Aplicable a todos los tipos de desarrollo de software. Especialmente útil para proyectos 
+                        complejos con múltiples equipos trabajando en paralelo.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="conclusion">
+            <h3>Reflexión Final</h3>
+            <p>
+                Los procesos evolutivos buscan <strong>flexibilidad y velocidad</strong> por encima de la alta calidad tradicional, 
+                respondiendo a mercados competitivos "al borde del caos". El reto es establecer un balance apropiado 
+                entre flexibilidad, velocidad de desarrollo y satisfacción del cliente como árbitro definitivo de la calidad.
+            </p>
+        </section>
+    </div>
+</body>
+</html>
